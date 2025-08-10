@@ -1,0 +1,226 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Room Tour API",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/"
+        }
+    ],
+    "paths": {
+        "/room-tour": {
+            "get": {
+                "summary": "Get all room tour data",
+                "description": "Retrieve paginated list of room tour data including title, details, and images",
+                "parameters": [
+                    { "$ref": "#/components/parameters/Page" },
+                    { "$ref": "#/components/parameters/PerPage" },
+                    { "$ref": "#/components/parameters/Search" },
+                    { "$ref": "#/components/parameters/SortBy" },
+                    { "$ref": "#/components/parameters/SortOrder" }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success get data",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RoomTourListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "parameters": {
+            "Page": {
+                "name": "page",
+                "in": "query",
+                "description": "Page number for pagination",
+                "required": false,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "example": 1
+                }
+            },
+            "PerPage": {
+                "name": "per_page",
+                "in": "query",
+                "description": "Number of items per page",
+                "required": false,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "example": 10
+                }
+            },
+            "Search": {
+                "name": "search",
+                "in": "query",
+                "description": "Search by title",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "example": "living room"
+                }
+            },
+            "SortBy": {
+                "name": "sort_by",
+                "in": "query",
+                "description": "Sort by a specific field",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "enum": ["id", "title", "created_at"],
+                    "example": "created_at"
+                }
+            },
+            "SortOrder": {
+                "name": "sort_order",
+                "in": "query",
+                "description": "Sort order",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "enum": ["asc", "desc"],
+                    "example": "desc"
+                }
+            }
+        },
+        "schemas": {
+            "RoomTourItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "title": {
+                        "type": "string",
+                        "example": "title image 1"
+                    },
+                    "image_detail": {
+                        "type": "string",
+                        "example": "room_tours/details/nama_image_detail.jpg"
+                    },
+                    "image_cover": {
+                        "type": "string",
+                        "example": "room_tours/details/nama_image_cover.jpg"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-08-10 02:04:41"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-08-10 02:04:41"
+                    }
+                }
+            },
+            "PaginationMeta": {
+                "type": "object",
+                "properties": {
+                    "current_page": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "per_page": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "total": {
+                        "type": "integer",
+                        "example": 25
+                    },
+                    "last_page": {
+                        "type": "integer",
+                        "example": 3
+                    }
+                }
+            },
+            "RoomTourListResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "success get data"
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RoomTourItem"
+                        },
+                        "example": [
+                            {
+                                "id": 1,
+                                "title": "title image 1",
+                                "image_detail": "room_tours/details/nama_image_detail_1.jpg",
+                                "image_cover": "room_tours/details/nama_image_cover_1.jpg",
+                                "created_at": "2025-08-10 02:04:41",
+                                "updated_at": "2025-08-10 02:04:41"
+                            },
+                            {
+                                "id": 2,
+                                "title": "title image 2",
+                                "image_detail": "room_tours/details/nama_image_detail_2.jpg",
+                                "image_cover": "room_tours/details/nama_image_cover_2.jpg",
+                                "created_at": "2025-08-10 02:05:41",
+                                "updated_at": "2025-08-10 02:05:41"
+                            }
+                        ]
+                    },
+                    "meta": { "$ref": "#/components/schemas/PaginationMeta" }
+                }
+            },
+            "BadRequestResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "Invalid request parameters"
+                    },
+                    "errors": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": { "type": "string" }
+                        },
+                        "example": {
+                            "title": ["The title field is required."],
+                            "image_detail": [
+                                "The image_detail must be a valid URL."
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
